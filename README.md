@@ -17,8 +17,10 @@ There can be an issue with the file path length if extracted within a user's doc
 - Snapshot options: `live-direct`, `2026-01-19`. These reflect either the current, latest information (`live-direct`) or the state of the service inventory on the date in question. These are bookmarks that filter the data coming from the tables.
 - Unless otherwise specified, only external and internal enterprise services are included throughout the tool.
 
-## Tables
-For a complete description of the tables and the fields they contain, see the [README_indicators.md](https://github.com/gcperformance/service-data/blob/master/README_indicators.md) file in the [service-data](https://github.com/gcperformance/service-data) repo.
+## Resources
+- [Policy on Service and Digital](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32603): Policy requirement that informs the collection and structure of the service inventory.
+- [GC Service Inventory on the  Open Government Portal](https://open.canada.ca/data/en/dataset/3ac0d080-6149-499a-8b06-7ce5f00ec56c): Direct access to service inventory data, comprehensive data dictionary
+- For a complete description of the tables and the fields they contain, see the [README_indicators.md](https://github.com/gcperformance/service-data/blob/master/README_indicators.md) file in the [service-data](https://github.com/gcperformance/service-data) repo.
 
 ## Pages
 
@@ -26,10 +28,10 @@ For a complete description of the tables and the fields they contain, see the [R
 Tool to explore the connections between services, service standards, and the programs responsible for their delivery. Selecting a record in one table filters the others in consequence.
 
 - Drill through options:
-    - Table: `Service Identification Information & Metrics` -> Page: `3-Service Details`
-    - Table: `Service Identification Information & Metrics` -> Page:  `7-Data Quality Details`
-    - Table: `Service Standards and Performance Results` -> Page: `3-Service Details`
-    - Table: `Service Standards and Performance Results` -> Page: `7-Data Quality Details`
+    - Table: `Service Identification Information & Metrics` -> Page: `3-Service Details`, filtered for service
+    - Table: `Service Identification Information & Metrics` -> Page:  `7-Data Quality Details`, filtered for organization
+    - Table: `Service Standards and Performance Results` -> Page: `3-Service Details`, filtered for service
+    - Table: `Service Standards and Performance Results` -> Page: `7-Data Quality Details`, filtered for organization
 
 #### Table: Service Identification Information & Metrics
 This table displays some basic information at the **service** level.
@@ -67,6 +69,10 @@ Active filters: Latest 2 report years ensures the latest planned data and actual
 ### 2-Summary
 Overview of the data contained in the service inventory. Note that the charts that do not explicitly display a fiscal year are reporting for **all fiscal years**. To see the results for a specific fiscal year, select it using the filter pane or by selecting a fiscal year in a different visual.
 
+- Drill through options:
+    - Chart: `Departments by application volume` -> Page: `1-Navigator`, filtered for organization
+    - Chart: `Departments by application volume` -> Page: `7-Data Quality Details`, filtered for organization    
+
 #### Chart: Summary info by fiscal year
 This chart provides a broad summary of the service inventory. Arrows / carets (^) at the top and bottom of the visual allow scrolling between fiscal years.
 - `Fiscal year`: The Government of Canada fiscal year. Begins on April 1, ends on March 31.
@@ -94,3 +100,163 @@ This table displays the services ordered (descending) by total applications for 
 - `ID`: The service ID number.
 - `Service Name`: The service name as reported in the latest available fiscal year.
 - `Total Applications`: The volume of applications reported for this service.
+
+### 3-Service Details
+This table displays details for a single service at once. It is typically accessed by drill-through, but can also be filtered through the filter pane.
+
+#### Cards: Service identification
+These cards display basic identifying details for the service in question.
+- `Service ID number`: The unique service ID number that identifies a specific service over time. Assigned to specific departments by TBS. The full list of services and the department to which they are assigned can be found here: [GoC Service ID Registry](https://github.com/gcperformance/utilities/blob/master/goc-service-id-registry.csv)
+- `Service name`: A short description of the service.
+- `Department / agency`: Name of organization responsible for the delivery of the service.
+- `Program delivering service`: Program responsible for the delviery of the service. For a full list of programs, consult the [Chart of Accounts of Canada](https://www.canada.ca/en/public-services-procurement/services/payments-accounting/chart-accounts.html)
+
+#### Cards: Service details
+These cards display a selection of relevant details specific to the service in question.
+- `Service scope`: Indicates whether the service is external or internal to government.
+- `Service type`: Indicates a grouping of the type of output the service provides. For more details on service types, see the [Guideline on Service and Digital](https://www.canada.ca/en/government/system/digital-government/guideline-service-digital.html#ToC8_3). For the correspondence between the code displayed in the dashboard and the full name of the service type, see the data dictionary for the service on the [Open Government Portal](https://open.canada.ca/data/en/dataset/3ac0d080-6149-499a-8b06-7ce5f00ec56c/resource/c0cf9766-b85b-48c3-b295-34f72305aaf6)
+- `Year of latest service review`: Identifies the fiscal year when the most recent service review was completed.
+- `Year of latest service improvement`: Identifies the most recent year in which this service was improved based on client feedback.
+- `Collects a user fee?`: Identifies whether a fee is collected for the provision of the service.
+- `Uses automated decision systems?`: An automated decision system is defined in the [Directive on Automated Decision-Making](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592). Indicates if the service uses an automated decision system to make or assist in making administrative decisions, those that affect legal rights, privileges or interests of clients.
+- `Description of service`: Provides a brief description of the service, in plain language.
+
+#### Chart: Volume of applications for service and main application channel
+This chart displays the total applications for the service, by fiscal year, including the proportion of the applications submitted by the most used channel.
+- Fiscal years: Vertical axis of chart
+- Application volume: Horizontal axis of chart
+- Total applications: Length of bar chart outline
+- Main channel: Length of interior fill
+
+#### Chart: Service standards reported and met
+This chart displays the service's total number of associated standards, by fiscal year, including the proportion of the standards that were met. Standards where performance can't be assessed are excluded.
+- Fiscal years: Vertical axis of chart
+- Number of service standards: Horizontal axis of chart
+- Standards with performance: Length of bar chart outline
+- Standards met: Length of interior fill
+
+#### Table: Service standards
+This table displays the list of a service's standards, including some details about the nature of the standard and its performance.
+- `Fiscal year`: The Government of Canada fiscal year in which the service activities took place. Begins on April 1, ends on March 31.
+- `Standard`: The description of the standard.
+- `Type`: The type of standard as defined in the Guideline on Service and Digital. 
+    - Access: a commitment outlining the ease and convenience the client should experience when attempting to access a service. 
+    - Accuracy: a commitment stipulating that the client will receive a service that is up to date, free of errors, and complete. 
+    - Timeliness: a commitment stating how long the client should expect to wait to receive a service once the service has been accessed.
+- `Channel`: Identifies the service channel to which the service standard applies
+- `Total volume`: The total number of interactions that are relevant to the service standard.
+- `Volume meeting target`: The number of relevant interactions that met the service standard. A subset of the `Total volume` field.
+- `Performance`: The proportion of interactions that met the service standard. Numerator is `Volume meeting target`, denominator is `Total volume`.
+- `Target`: Performance target for the service standard.
+- `Target met`: Whether the `Performance` result is greater than or equal to the `Target` for the service standard.
+
+### 4-Service Comparison
+This page shows basic details at the service level for two services simultaneously to facilitate comparison between services. All the elements recycled from the **3-Service Details** page. The only additional distinction is the presence of drop down menus for each side of the page allowing the user to select which services to compare.
+
+### 5-Snapshot Comparison
+This page shows how the dataset has changed between a snapshot and the live dataset. The snapshot drop-down menu in the corner allows the user to select the snapshot against which the live data is compared.
+
+#### Table: Comparison between live data and snapshot
+This table shows where field values have changed.
+- `ID`: A combination of fields that uniquely determine which record (row in a table) has been changed. Is typically a combination of fiscal year, organization ID number, service ID number, then, if relevant, service standard ID number, all concatenated together with underscores (_) as separators.
+- `Dataset`: The table where the change took place. `si` = **Service Identification Information & Metrics**, `ss` = **Service Standards & Performance Results**
+- `Field that changed`: The field ID where the change took place. See page **8-Reference** for a full list of field IDs
+- `Snapshot value`: The value of the field in the snapshot.
+- `Live value`: The value of the field in the live dataset.
+
+#### Table: Records added since the snapshot was taken
+Rather than include a full list of every field that changed when a record is added, the change is identified as a new record. Displays the `ID` field as per the previous table.
+
+#### Table: Records removed since the snapshot was taken
+Rather than include a full list of every field that changed when a record is removed, the change is identified as a single record having been removed. Displays the `ID` field as per the previous table.
+
+### 6-Data Quality Summary
+This page provides an overview of outstanding data quality issues present in the live dataset. There is no systematic quality assurance issues reported for snapshot datasets. For details on the nature of the data quality issues raised, see the table of [qa_issues_descriptions](https://github.com/gcperformance/service-data/raw/refs/heads/master/src/qa_issues_descriptions.csv) on the `service-data` repo.
+
+- Drill through options:
+    - Chart: `Service Identification Information & Metrics` -> Page: `1-Navigator`, filtered for organization
+    - Chart: `Service Identification Information & Metrics` -> Page: `7-Data Quality Details`, filtered for organization  
+    - Table: `Number of issues by severity and type (service inventory)` -> Page: `7-Data Quality Details`, filtered for issue
+    - Chart: `Service Standards & Performance Results` -> Page: `1-Navigator`, filtered for organization
+    - Chart: `Service Standards & Performance Results` -> Page: `7-Data Quality Details`, filtered for organization  
+    - Table: `Number of issues by severity and type (service standard)` -> Page: `7-Data Quality Details`, filtered for issue
+
+#### Cards: Summary of data quality issues by severity
+An overview of the number of outstanding data quality issues by severity.
+- Severity: the card headers identify the severity of the data quality issue.
+    - 0-Error: an issue that causes a downstream technical failure if left unaddressed.
+    - 1-Warning: an issue highlighting a contradiction with policy direction.
+    - 2-Suggestion: an issue identifying insufficient information or a problem with internal consistency.
+- `Service inventory issues`: the number of issues identified in the Service Identification Information & Metrics table
+- `Service standard issues`: the number of issues identified in the Service Standards & Performance Results table
+
+#### Chart: Service Identification Information & Metrics - Data quality issues
+A chart displaying departments sorted by the number of issues associated to the services they deliver.
+- Department name: Vertical axis of chart, sorted by descending number of issues.
+- Number of issues identified: Horizontal axis of chart, length of bar
+- Issue Severity: Colour distinction in the length of the bar.
+
+#### Table: Number of issues by severity and type (service service inventory)
+This table displays the number of outstanding issues by type and severity.
+- `severity_en`: the severity of the data quality issue
+- `issue`: the short ID name of the issue
+- `Service inventory issues`: the number of those issues identified in the Service Identification Information & Metrics table
+
+#### Chart: Service Standards & Performance Results - Data quality issues
+A chart displaying departments sorted by the number of issues associated to the service standards they have established.
+- Department name: Vertical axis of chart, sorted by descending number of issues.
+- Number of issues identified: Horizontal axis of chart, length of bar
+- Issue Severity: Colour distinction in the length of the bar.
+
+#### Table: Number of issues by severity and type (service standards)
+This table displays the number of outstanding issues by type and severity.
+- `severity_en`: the severity of the data quality issue
+- `issue`: the short ID name of the issue
+- `Service standard issues`: the number of those issues identified in the Service Standards & Performance Results table
+
+### 7-Data Quality Details
+This page provides more detail on specific instances of the outstanding data quality issues. It is intended to be filtered by organization.
+
+- Drill-through options:
+    - Table: `Service Identification Information & Metrics` -> Page: `1-Navigator`, filtered for service
+    - Table: `Service Identification Information & Metrics` -> Page: `3-Service Details`, filtered for service
+    - Table: `Service Standards and Performance Results` -> Page: `1-Navigator`, filtered for service
+    - Table: `Service Standards and Performance Results` -> Page: `3-Service Details`, filtered for service
+    
+#### Cards: Summary of data quality issues by severity
+An overview of the number of outstanding data quality issues by severity.
+- Severity: the card headers identify the severity of the data quality issue.
+    - 0-Error: an issue that causes a downstream technical failure if left unaddressed.
+    - 1-Warning: an issue highlighting a contradiction with policy direction.
+    - 2-Suggestion: an issue identifying insufficient information or a problem with internal consistency.
+- `Service inventory issues`: the number of issues identified in the Service Identification Information & Metrics table
+- `Service standard issues`: the number of issues identified in the Service Standards & Performance Results table
+
+#### Table: Service Identification Information & Metrics
+The list of issues identified in the Service Identification Information & Metrics table
+- `fiscal_yr`: The Government of Canada fiscal year for which the record was reported.
+- `service_id`: The service ID number of the record where the issue was identified.
+- `service_name`: The name of the service
+- `severity_en`: The severity of the issue identified
+- `description_en`: A description of the issue
+- `action_en`: A proposed course of action to resolve the issue
+- `context`: Variable field that displays additional relevant information to help resolve the issue.
+
+#### Table: Service Standards & Performance Results
+The list of issues identified in the Service Standards & Performance Results table
+- `fiscal_yr`: The Government of Canada fiscal year for which the record was reported.
+- `service_id`: The service ID number of the record where the issue was identified.
+- `service_name`: The name of the service
+- `service_standard_id`: The service standard ID number for the record where the issue was identified.
+- `service_standard_en`: The service standard in question
+- `severity_en`: The severity of the issue identified
+- `description_en`: A description of the issue
+- `action_en`: A proposed course of action to resolve the issue
+
+### 8-Reference
+This page contains the information in the latest data dictionary, as published on the [Open Government Portal for the GC Service Inventory](https://open.canada.ca/data/en/dataset/3ac0d080-6149-499a-8b06-7ce5f00ec56c)
+
+#### Table: Data dictionary field reference
+- `Field`: The name of the field
+- `Field ID`: The short name of the field, lowercase, no spaces
+- `Description`: A description of the nature of the field
