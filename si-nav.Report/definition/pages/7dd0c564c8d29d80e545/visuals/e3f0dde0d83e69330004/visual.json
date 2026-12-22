@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "e3f0dde0d83e69330004",
   "position": {
     "x": 0,
@@ -364,7 +364,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "233.94494526049385D"
+                  "Value": "223.02781017610533D"
                 }
               }
             }
@@ -653,5 +653,126 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "17770f6f722319ee7ae0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "si"
+              }
+            },
+            "Property": "fiscal_yr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "358f21fcb27757c1ea84",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "sid_list"
+              }
+            },
+            "Property": "service_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4baa8f963dd70053522a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "si"
+              }
+            },
+            "Property": "service_name_fr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "242eb3cc30950a7419c5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dept"
+              }
+            },
+            "Property": "org_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "be151b9d6b5cdb34ee66",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "si"
+              }
+            },
+            "Property": "department_fr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7d482be755ccc7ceb6e2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "si"
+              }
+            },
+            "Property": "service_scope"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fe64e66d5bb1820d233d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "si"
+              }
+            },
+            "Property": "service_description_fr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6aacc3f6672be9a795d4",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "si"
+                  }
+                },
+                "Property": "num_applications_total"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

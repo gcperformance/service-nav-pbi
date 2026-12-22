@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "3bbf2c6350679d074359",
   "position": {
     "x": 0,
@@ -717,7 +717,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "439.91472868217056D"
+                  "Value": "291.045800147913D"
                 }
               }
             }
@@ -1143,6 +1143,81 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "a715cae4c22293bcd58a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "service_fte_spending"
+              }
+            },
+            "Property": "spending_fte_fr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b738a6320a23c0b874e9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "service_fte_spending"
+              }
+            },
+            "Property": "measure_fy_planned_actual_fr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8cd2dd19920625ea065b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "service_fte_spending"
+              }
+            },
+            "Property": "program_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0b6e83fe0a74c6708a35",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "program_list"
+              }
+            },
+            "Property": "program_fr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "58827f60ac344b91d942",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "service_fte_spending"
+                  }
+                },
+                "Property": "measure"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

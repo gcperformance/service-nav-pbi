@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2206297c5d540c49d705",
   "position": {
     "x": 732.02274573517468,
@@ -429,51 +429,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cdfaf2500e0586636c7e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "qa_issues_descriptions"
-              }
-            },
-            "Property": "qa_field_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "349fce410a8e78509125",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "!measures"
-              }
-            },
-            "Property": "ss_qa_issues_count"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8626f1eedb3dcdc13041",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "qa_issues_descriptions"
-              }
-            },
-            "Property": "severity_fr"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

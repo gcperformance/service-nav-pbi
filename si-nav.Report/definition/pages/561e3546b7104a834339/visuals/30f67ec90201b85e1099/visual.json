@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "30f67ec90201b85e1099",
   "position": {
     "x": 0,
@@ -78,16 +78,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dept"
+                    "Entity": "!measures"
                   }
                 },
-                "Property": "department_en"
+                "Property": "total_applications"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -321,7 +321,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "0690a73a288b3d345ac1",
+        "name": "ddbed5aec9305cdc3d17",
         "field": {
           "Column": {
             "Expression": {
@@ -335,7 +335,7 @@
         "type": "Categorical"
       },
       {
-        "name": "12137da70ce58c80a780",
+        "name": "368b213d845e40c2b16a",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -354,7 +354,7 @@
         "type": "Advanced"
       },
       {
-        "name": "604348634a75871e7110",
+        "name": "0851a77d38cff9c69f43",
         "field": {
           "Measure": {
             "Expression": {

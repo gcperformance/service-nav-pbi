@@ -42,17 +42,19 @@ table si_volume
 
 		annotation SummarizationSetBy = Automatic
 
-	column fy_org_id_service_id = [fiscal_yr]&"_"&[org_id]&"_"&[service_id]
-		lineageTag: fe70e5e3-22a7-4ccc-b16c-563bb0526074
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
 	column snapshot
 		dataType: string
 		lineageTag: ebb4b9ba-395d-4734-89bf-41c9bc3cb5b7
 		summarizeBy: none
 		sourceColumn: snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column fy_org_id_service_id
+		dataType: string
+		lineageTag: 4b7985f0-e31a-4423-adaf-80a6d138cb11
+		summarizeBy: none
+		sourceColumn: fy_org_id_service_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -65,10 +67,11 @@ table si_volume
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"volume", type number}}),
-				    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added Custom", #"si_volume (2026-01-19)"})
+				    #"Added snapshot column" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
+				    #"Appended Query" = Table.Combine({#"Added snapshot column", #"si_volume_2026-01-19"}),
+				    #"Added foreign key (fy_org_service)" = Table.AddColumn(#"Appended Query", "fy_org_id_service_id", each [fiscal_yr]&"_"&[org_id]&"_"&[service_id])
 				in
-				    #"Appended Query"
+				    #"Added foreign key (fy_org_service)"
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b7111b006d69848824b9",
   "position": {
     "x": 5.5053763440860219,
@@ -712,6 +712,48 @@
             }
           ]
         }
+      },
+      {
+        "name": "bfc907a22a410fb401fd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "main_channel"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1bb12be11908d2a1dcf9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "total_applications"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "774d3996add681caf96b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "max_applications"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

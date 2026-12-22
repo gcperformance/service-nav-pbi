@@ -427,23 +427,43 @@ table si
 
 		annotation SummarizationSetBy = Automatic
 
-	column org_service_id = [org_id]&"_"&[service_id]
-		lineageTag: 2148f9b1-54d7-4640-9d04-93f710f63baf
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column fy_org_id = [fiscal_yr]&"_"&[org_id]
-		lineageTag: c73f35f1-14fc-45af-950e-32cbb17f3696
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
 	column snapshot
 		dataType: string
 		lineageTag: 6555e121-ca71-45d4-b14a-11f07b02261b
 		summarizeBy: none
 		sourceColumn: snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column infobase_org_id
+		dataType: string
+		lineageTag: 821bfdc2-00af-457e-bc6e-d89574383a4d
+		summarizeBy: none
+		sourceColumn: infobase_org_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gc_org_id
+		dataType: string
+		lineageTag: a0756194-ca80-4d97-8e18-d0fc5f581176
+		summarizeBy: none
+		sourceColumn: gc_org_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fy_org_id
+		dataType: string
+		lineageTag: d5d9ba33-7c34-4a0b-9881-a482f89755e4
+		summarizeBy: none
+		sourceColumn: fy_org_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_service_id
+		dataType: string
+		lineageTag: 49e8b0e2-54a2-4a28-aa1e-f7820fdea4e4
+		summarizeBy: none
+		sourceColumn: org_service_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -456,10 +476,12 @@ table si
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"num_applications_total", Int64.Type}}),
-				    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added Custom", #"si (2026-01-19)"})
+				    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
+				    #"Appended Query" = Table.Combine({#"Added snapshot col", #"si_2026-01-19"}),
+				    #"Added foreign key (fy_org)" = Table.AddColumn(#"Appended Query", "fy_org_id", each [fiscal_yr]&"_"&[org_id]),
+				    #"Added foreign key (org_service)" = Table.AddColumn(#"Added foreign key (fy_org)", "org_service_id", each [org_id]&"_"&[service_id])
 				in
-				    #"Appended Query"
+				    #"Added foreign key (org_service)"
 
 	annotation PBI_NavigationStepName = Navigation
 

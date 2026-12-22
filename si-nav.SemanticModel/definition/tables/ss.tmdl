@@ -253,6 +253,22 @@ table ss
 
 		annotation SummarizationSetBy = Automatic
 
+	column infobase_org_id
+		dataType: string
+		lineageTag: 5ada6600-ada8-4ef5-933a-b19e0ff6f7c6
+		summarizeBy: none
+		sourceColumn: infobase_org_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gc_org_id
+		dataType: string
+		lineageTag: dc577f74-41b1-4c2c-9287-eef52645e29a
+		summarizeBy: none
+		sourceColumn: gc_org_id
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ss = m
 		mode: import
 		queryGroup: 'live data with snapshot'
@@ -262,8 +278,8 @@ table ss
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"volume_meeting_target", Int64.Type}, {"total_volume", Int64.Type}, {"target", type number}, {"performance", type number}}),
-				    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added Custom", #"ss (2026-01-19)"})
+				    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
+				    #"Appended Query" = Table.Combine({#"Added snapshot col", #"ss_2026-01-19"})
 				in
 				    #"Appended Query"
 

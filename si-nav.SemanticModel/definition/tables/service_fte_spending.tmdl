@@ -92,18 +92,6 @@ table service_fte_spending
 
 		annotation SummarizationSetBy = Automatic
 
-	column org_service_id = [org_id]&"_"&[service_id]
-		lineageTag: 49fc2124-b11e-49ef-bf03-5fbc52e4e4cd
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column org_program_id = [org_id]&"_"&[program_id]
-		lineageTag: c0ddfdd9-ce1f-48c5-a886-bab9521730fc
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
 	column snapshot
 		dataType: string
 		lineageTag: 6d0f573a-a891-4fe7-852f-de5b933c5f62
@@ -140,26 +128,44 @@ table service_fte_spending
 
 		annotation SummarizationSetBy = Automatic
 
+	column org_program_id
+		dataType: string
+		lineageTag: 899bfe85-b942-4e38-9824-773f23a60b26
+		summarizeBy: none
+		sourceColumn: org_program_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_service_id
+		dataType: string
+		lineageTag: 06756c72-4e50-4ef1-b716-9394c29b4150
+		summarizeBy: none
+		sourceColumn: org_service_id
+
+		annotation SummarizationSetBy = Automatic
+
 	partition service_fte_spending = m
 		mode: import
 		queryGroup: 'live data with snapshot'
 		source =
 				let
-				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/service_fte_spending.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/service_fte_spending_2.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"measure", type number}}),
-				    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added Custom", #"service_fte_spending (2026-01-19)"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Appended Query",{{"planned_actual", "planned_actual_en"}}),
+				    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
+				    #"Appended Query" = Table.Combine({#"Added snapshot col", #"service_fte_spending_2026-01-19"}),
+				    #"Added foreign table key (org_program)" = Table.AddColumn(#"Appended Query", "org_program_id", each [org_id]&"_"&[program_id]),
+				    #"Added foreign table key (org_service)" = Table.AddColumn(#"Added foreign table key (org_program)", "org_service_id", each [org_id]&"_"&[service_id]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added foreign table key (org_service)",{{"planned_actual", "planned_actual_en"}}),
 				    #"Added planned_actual_fr" = Table.AddColumn(#"Renamed Columns", "planned_actual_fr", each if [planned_actual_en] = "actual"  then "réel"
 				  else if [planned_actual_en] = "planned"  then "prévu"
 				  else ""),
-				    #"Added Custom1" = Table.AddColumn(#"Added planned_actual_fr", "spending_fte_fr", each if [spending_fte] = "spending"  then "dépenses"
-				  else if [spending_fte] = "ftes"  then "etps"
+				    #"Added spending_fte_fr" = Table.AddColumn(#"Added planned_actual_fr", "spending_fte_fr", each if [spending_fte] = "expenditure"  then "dépenses"
+				  else if [spending_fte] = "fte"  then "etp"
 				  else "")
 				in
-				    #"Added Custom1"
+				    #"Added spending_fte_fr"
 
 	annotation PBI_NavigationStepName = Navigation
 

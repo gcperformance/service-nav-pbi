@@ -161,11 +161,11 @@ table ss_qa_report
 
 		annotation SummarizationSetBy = Automatic
 
-	column fy_org_id_service_id_std_id = ```
-			[fiscal_yr]&"_"&[org_id]&"_"&[service_id]&"_"&[service_standard_id] 
-			```
-		lineageTag: fcabe9ba-bcf0-414c-a359-b94acc330765
+	column fy_org_id_service_id_std_id
+		dataType: string
+		lineageTag: 4ab7aded-fcdd-4218-9704-cc2081cdaf45
 		summarizeBy: none
+		sourceColumn: fy_org_id_service_id_std_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -176,9 +176,10 @@ table ss_qa_report
 				let
 				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/ss_qa_report.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
-				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true])
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
+				    #"Added foreign key (fy_org_service_std)" = Table.AddColumn(#"Promoted Headers", "fy_org_id_service_id_std_id", each [fiscal_yr]&"_"&[org_id]&"_"&[service_id]&"_"&[service_standard_id])
 				in
-				    #"Promoted Headers"
+				    #"Added foreign key (fy_org_service_std)"
 
 	annotation PBI_NavigationStepName = Navigation
 

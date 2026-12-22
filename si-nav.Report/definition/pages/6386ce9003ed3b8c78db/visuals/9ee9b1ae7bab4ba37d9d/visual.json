@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9ee9b1ae7bab4ba37d9d",
   "position": {
     "x": 854.64615384615388,
@@ -255,6 +255,13 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            },
+            "detailLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -586,6 +593,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "7b709b37478654b3150f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "standards_with_performance"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8d6288967e2a02716dd3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "standards_met"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "ecd39014676e7e3f5371",
   "position": {
     "x": 0,
@@ -650,5 +650,107 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "13013902c92330781008",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "service_count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ea8b766f0c1dc749ccd1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "services_with_std_maf1"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d3b2a92f01d5c0177bed",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "services_with_std_pc_maf1"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "246fee5dea05e727e6e8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "standards_with_performance"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7410b2d024abd5613b2c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "standards_met"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5e9f93fdce0880071ec6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "!measures"
+              }
+            },
+            "Property": "standards_met_pc_maf2"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "18e9253fc9ee8521ced8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fiscal_yr"
+              }
+            },
+            "Property": "fiscal_yr"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

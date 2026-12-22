@@ -114,11 +114,27 @@ table dd_field_names
 
 		annotation SummarizationSetBy = Automatic
 
+	column choices_suffixes_inv_en
+		dataType: string
+		lineageTag: db6636ae-4541-4643-a9e4-682937d93210
+		summarizeBy: none
+		sourceColumn: choices_suffixes_inv_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column choices_suffixes_inv_fr
+		dataType: string
+		lineageTag: a0b61cdf-14bc-4d6f-823b-b1c84d41ba96
+		summarizeBy: none
+		sourceColumn: choices_suffixes_inv_fr
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dd_field_names = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/download/service_data-3baad78/dd_field_names.csv"),[Delimiter=";", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/dd_field_names.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"resource_name", type text}, {"title_en", type text}, {"title_fr", type text}, {"id", type text}, {"datastore_type", type text}, {"obligation_en", type text}, {"obligation_fr", type text}, {"label_en", type text}, {"label_fr", type text}, {"description_en", type text}, {"description_fr", type text}, {"validation_en", type text}, {"validation_fr", type text}, {"character_limit", Int64.Type}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"label_en", "Field"}, {"id", "Field ID"}, {"description_en", "Description"}}),

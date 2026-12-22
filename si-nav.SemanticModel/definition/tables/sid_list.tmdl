@@ -73,12 +73,6 @@ table sid_list
 
 		annotation SummarizationSetBy = Automatic
 
-	column org_service_id = [org_id]&"_"&[service_id]
-		lineageTag: 875941ad-ccbb-46c8-a3eb-f7cd278e96c8
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
 	column service_id_name_en = [service_id]&" "&[service_name_en]
 		lineageTag: b3454ec6-a423-40b2-bdeb-10f37a59de03
 		summarizeBy: none
@@ -91,15 +85,24 @@ table sid_list
 
 		annotation SummarizationSetBy = Automatic
 
+	column org_service_id
+		dataType: string
+		lineageTag: f3ce285e-1ea3-478d-9791-3634d707ce8c
+		summarizeBy: none
+		sourceColumn: org_service_id
+
+		annotation SummarizationSetBy = Automatic
+
 	partition sid_list = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/sid_list.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
-				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true])
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
+				    #"Added table key (org_service)" = Table.AddColumn(#"Promoted Headers", "org_service_id", each [org_id]&"_"&[service_id])
 				in
-				    #"Promoted Headers"
+				    #"Added table key (org_service)"
 
 	annotation PBI_NavigationStepName = Navigation
 

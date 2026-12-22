@@ -1,4 +1,4 @@
-expression 'si (2026-01-19)' =
+expression si_2026-01-19 =
 		let
 		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_si.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
@@ -14,7 +14,7 @@ expression 'si (2026-01-19)' =
 
 	annotation PBI_ResultType = Table
 
-expression 'ss (2026-01-19)' =
+expression ss_2026-01-19 =
 		let
 		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_ss.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
@@ -30,9 +30,9 @@ expression 'ss (2026-01-19)' =
 
 	annotation PBI_ResultType = Table
 
-expression 'service_fte_spending (2026-01-19)' =
+expression service_fte_spending_2026-01-19 =
 		let
-		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_service_fte_spending.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_service_fte_spending_2.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"measure", type number}}),
@@ -46,7 +46,7 @@ expression 'service_fte_spending (2026-01-19)' =
 
 	annotation PBI_ResultType = Table
 
-expression 'si_volume (2026-01-19)' =
+expression si_volume_2026-01-19 =
 		let
 		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_si_vol.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
@@ -62,7 +62,7 @@ expression 'si_volume (2026-01-19)' =
 
 	annotation PBI_ResultType = Table
 
-expression 'maf_all (2026-01-19)' =
+expression maf_all_2026-01-19 =
 		let
 		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_maf_all.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
@@ -152,9 +152,9 @@ expression 'si updates since 2026-01-19' =
 		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_si_comparison.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
-		    #"Added Custom" = Table.AddColumn(#"Promoted Headers", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Promoted Headers", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: 817a1591-3886-47b0-a967-5ca912340b38
 	queryGroup: comparisons
 
@@ -167,9 +167,9 @@ expression 'ss updates since 2026-01-19' =
 		    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/2026-01-19_ss_comparison.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
-		    #"Added Custom" = Table.AddColumn(#"Promoted Headers", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Promoted Headers", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: af9555ac-2e98-4440-9c8c-e578ef4c3800
 	queryGroup: comparisons
 

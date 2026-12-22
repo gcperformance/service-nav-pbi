@@ -41,9 +41,11 @@ table program_list
 
 		annotation SummarizationSetBy = Automatic
 
-	column org_program_id = program_list[org_id]&"_"&program_list[program_id]
-		lineageTag: 34308901-cc25-4ff7-b9c6-b050ce88daa9
+	column org_program_id
+		dataType: string
+		lineageTag: dfa844d2-ad48-4ca6-9fc7-36a4a2a9a7d7
 		summarizeBy: none
+		sourceColumn: org_program_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -53,9 +55,11 @@ table program_list
 				let
 				    Source = Csv.Document(Web.Contents("https://github.com/gcperformance/service-data/releases/latest/download/program_list.csv"),[Delimiter=";", Columns=null, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
-				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true])
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
+				    #"Removed Duplicates" = Table.Distinct(#"Promoted Headers"),
+				    #"Added table key (org_program)" = Table.AddColumn(#"Removed Duplicates", "org_program_id", each [org_id]&"_"&[program_id])
 				in
-				    #"Promoted Headers"
+				    #"Added table key (org_program)"
 
 	annotation PBI_NavigationStepName = Navigation
 

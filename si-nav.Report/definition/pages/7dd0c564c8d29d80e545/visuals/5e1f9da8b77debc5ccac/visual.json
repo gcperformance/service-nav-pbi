@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5e1f9da8b77debc5ccac",
   "position": {
     "x": 1117.3211567732114,
@@ -81,7 +81,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'2026-01-19'"
+                                "Value": "'live-direct'"
                               }
                             }
                           ]

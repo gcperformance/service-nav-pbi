@@ -184,17 +184,19 @@ table maf_all
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column fy_org_id = [fiscal_yr]&"_"&[org_id]
-		lineageTag: 4c4f957a-361d-4c75-8e78-6fda7a3efbc5
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
 	column snapshot
 		dataType: string
 		lineageTag: c67f1cf8-15ab-46d8-ba46-463ecd6729cd
 		summarizeBy: none
 		sourceColumn: snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column fy_org_id
+		dataType: string
+		lineageTag: 3d7762b7-c23f-484d-b0ad-8529cdc89419
+		summarizeBy: none
+		sourceColumn: fy_org_id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -208,9 +210,10 @@ table maf_all
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"service_with_std_count", type number}, {"service_count_maf1", type number}, {"maf1_score", type number}, {"service_standard_met", type number}, {"service_standard_count", type number}, {"maf2_score", type number}, {"online_e2e_count", type number}, {"service_count_maf5", type number}, {"maf5_score", type number}, {"activated_point_count", type number}, {"point_count", type number}, {"maf6_score", type number}, {"improved_services_count", type number}, {"service_count_maf8", type number}, {"maf8_score", type number}}),
 				    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added Custom", #"maf_all (2026-01-19)"})
+				    #"Appended Query" = Table.Combine({#"Added Custom", #"maf_all_2026-01-19"}),
+				    #"Added table key (fy_org)" = Table.AddColumn(#"Appended Query", "fy_org_id", each [fiscal_yr]&"_"&[org_id])
 				in
-				    #"Appended Query"
+				    #"Added table key (fy_org)"
 
 	annotation PBI_NavigationStepName = Navigation
 

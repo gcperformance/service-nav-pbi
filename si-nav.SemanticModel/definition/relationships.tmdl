@@ -1,3 +1,8 @@
+relationship d546a47f-2c4f-4b6c-a58a-add1ebbaf4c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: timestamp.Timestamp
+	toColumn: LocalDateTable_d5c87641-1d0b-4bc9-9c19-673e484ce64c.Date
+
 relationship 21cdf3eb-e908-d94e-2e11-765d6a4b0cbb
 	crossFilteringBehavior: bothDirections
 	toCardinality: many
@@ -63,11 +68,6 @@ relationship 728eef92-ab25-e0fb-7bcc-4a5a40f94b16
 	toCardinality: many
 	fromColumn: 'updates since 2026-01-19'.key
 	toColumn: si.fy_org_id_service_id
-
-relationship d546a47f-2c4f-4b6c-a58a-add1ebbaf4c5
-	joinOnDateBehavior: datePartOnly
-	fromColumn: timestamp.Timestamp
-	toColumn: LocalDateTable_d5c87641-1d0b-4bc9-9c19-673e484ce64c.Date
 
 relationship 7d4ca039-17c2-fc72-bd08-30f4f8a02787
 	toCardinality: many

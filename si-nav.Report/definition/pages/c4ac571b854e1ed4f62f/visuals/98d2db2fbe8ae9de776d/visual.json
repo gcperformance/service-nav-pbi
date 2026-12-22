@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "98d2db2fbe8ae9de776d",
   "position": {
     "x": 0,
@@ -968,20 +968,6 @@
         },
         "howCreated": "User",
         "isHiddenInViewMode": true
-      },
-      {
-        "name": "92d4858c48e6b0f64df6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "updates since 2026-01-19"
-              }
-            },
-            "Property": "key"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }
