@@ -320,3 +320,18 @@ The **Service Identification Information & Metrics (`si`)** table serves as a ce
 
 - **Service standards QA report (`ss_qa_report`) → QA issue descriptions (`qa_issues_descriptions`)**  
   Connected by `issue` and `qa_field_name`, linking each reported issue to its description.
+
+
+# Maintenance instructions
+
+## Adding a snapshot
+Once a snapshot has been defined in the [`service-data`](https://github.com/gcperformance/service-data) repo, there are a few steps to take to get the snapshot to appear in the Service Navigator Power BI Report
+
+- Open Power Query by clicking "Transform Data" in the "Home" menu ribbon.
+- Duplicate all the queries for an existing snapshot and file them under their own query group
+- Update the query names to reflect the date of the new snapshot.
+- Update the "Source" query step to refer to the new snapshot by clicking the gear icon next to the query step and making the appropriate change.
+- Each query has an "Added snapshot col" query step that adds the snapshot date to the query. Change this formula to reflect the date of the new snapshot.
+- Append each new snapshot query to the live versions by updating the existing "Append snapshots" step to include the new queries in question.
+- Update the "snapshot_options" query with the additional date by clicking the gear icon next to the "Source" query step.
+- Click "Close and apply".
