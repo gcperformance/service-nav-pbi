@@ -154,8 +154,8 @@ table service_fte_spending
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"measure", type number}}),
 				    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added snapshot col", #"service_fte_spending_2026-01-19"}),
-				    #"Added foreign table key (org_program)" = Table.AddColumn(#"Appended Query", "org_program_id", each [org_id]&"_"&[program_id]),
+				    #"Appended snapshots" = Table.Combine({#"Added snapshot col", #"service_fte_spending_2026-01-19"}),
+				    #"Added foreign table key (org_program)" = Table.AddColumn(#"Appended snapshots", "org_program_id", each [org_id]&"_"&[program_id]),
 				    #"Added foreign table key (org_service)" = Table.AddColumn(#"Added foreign table key (org_program)", "org_service_id", each [org_id]&"_"&[service_id]),
 				    #"Renamed Columns" = Table.RenameColumns(#"Added foreign table key (org_service)",{{"planned_actual", "planned_actual_en"}}),
 				    #"Added planned_actual_fr" = Table.AddColumn(#"Renamed Columns", "planned_actual_fr", each if [planned_actual_en] = "actual"  then "réel"

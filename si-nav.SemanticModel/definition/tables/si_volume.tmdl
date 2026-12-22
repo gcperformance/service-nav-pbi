@@ -68,8 +68,8 @@ table si_volume
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"volume", type number}}),
 				    #"Added snapshot column" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added snapshot column", #"si_volume_2026-01-19"}),
-				    #"Added foreign key (fy_org_service)" = Table.AddColumn(#"Appended Query", "fy_org_id_service_id", each [fiscal_yr]&"_"&[org_id]&"_"&[service_id])
+				    #"Appended snapshots" = Table.Combine({#"Added snapshot column", #"si_volume_2026-01-19"}),
+				    #"Added foreign key (fy_org_service)" = Table.AddColumn(#"Appended snapshots", "fy_org_id_service_id", each [fiscal_yr]&"_"&[org_id]&"_"&[service_id])
 				in
 				    #"Added foreign key (fy_org_service)"
 

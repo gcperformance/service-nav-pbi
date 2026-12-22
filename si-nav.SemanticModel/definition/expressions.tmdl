@@ -4,9 +4,9 @@ expression si_2026-01-19 =
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"num_applications_total", Int64.Type}}),
-		    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: 5121cab5-71ef-4503-ad35-ba33a6fe21a5
 	queryGroup: '2026-01-19 snapshot'
 
@@ -20,9 +20,9 @@ expression ss_2026-01-19 =
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"volume_meeting_target", Int64.Type}, {"total_volume", Int64.Type}, {"target", type number}, {"performance", type number}}),
-		    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: 0a71dc9f-0e36-4683-b8c8-6277f038caee
 	queryGroup: '2026-01-19 snapshot'
 
@@ -36,9 +36,9 @@ expression service_fte_spending_2026-01-19 =
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"measure", type number}}),
-		    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: 741d43e9-f4ea-4719-bdf3-b7596fe92e6a
 	queryGroup: '2026-01-19 snapshot'
 
@@ -52,9 +52,9 @@ expression si_volume_2026-01-19 =
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"volume", type number}}),
-		    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: a2c04c43-ca93-4bf5-90b0-f7760ad3faaf
 	queryGroup: '2026-01-19 snapshot'
 
@@ -68,9 +68,9 @@ expression maf_all_2026-01-19 =
 		    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"service_with_std_count", type number}, {"service_count_maf1", type number}, {"maf1_score", type number}, {"service_standard_met", type number}, {"service_standard_count", type number}, {"maf2_score", type number}, {"online_e2e_count", type number}, {"service_count_maf5", type number}, {"maf5_score", type number}, {"activated_point_count", type number}, {"point_count", type number}, {"maf6_score", type number}, {"improved_services_count", type number}, {"service_count_maf8", type number}, {"maf8_score", type number}}),
-		    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
+		    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "2026-01-19")
 		in
-		    #"Added Custom"
+		    #"Added snapshot col"
 	lineageTag: 2149b22c-5bbe-4a46-ba51-12197126894a
 	queryGroup: '2026-01-19 snapshot'
 

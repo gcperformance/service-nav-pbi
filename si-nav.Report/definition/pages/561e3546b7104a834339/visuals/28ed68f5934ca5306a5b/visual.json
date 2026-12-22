@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "28ed68f5934ca5306a5b",
   "position": {
     "x": 1117.3211567732114,
@@ -265,5 +265,23 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "79ec20af1828d9498b54",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "snapshot_options"
+              }
+            },
+            "Property": "options"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

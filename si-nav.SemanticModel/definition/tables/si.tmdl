@@ -477,8 +477,8 @@ table si
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"num_applications_total", Int64.Type}}),
 				    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added snapshot col", #"si_2026-01-19"}),
-				    #"Added foreign key (fy_org)" = Table.AddColumn(#"Appended Query", "fy_org_id", each [fiscal_yr]&"_"&[org_id]),
+				    #"Appended snapshots" = Table.Combine({#"Added snapshot col", #"si_2026-01-19"}),
+				    #"Added foreign key (fy_org)" = Table.AddColumn(#"Appended snapshots", "fy_org_id", each [fiscal_yr]&"_"&[org_id]),
 				    #"Added foreign key (org_service)" = Table.AddColumn(#"Added foreign key (fy_org)", "org_service_id", each [org_id]&"_"&[service_id])
 				in
 				    #"Added foreign key (org_service)"

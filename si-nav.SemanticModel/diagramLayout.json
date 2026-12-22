@@ -5,7 +5,7 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 62.0106584785113
+        "y": 0
       },
       "nodes": [
         {
@@ -19,7 +19,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 10,
+          "zIndex": 9,
           "expandedHeight": 300
         },
         {
@@ -33,7 +33,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 6,
+          "zIndex": 17,
           "expandedHeight": 454.1258069999999
         },
         {
@@ -61,7 +61,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 14,
+          "zIndex": 13,
           "expandedHeight": 152
         },
         {
@@ -75,7 +75,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 12,
+          "zIndex": 11,
           "expandedHeight": 200
         },
         {
@@ -89,7 +89,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 11,
+          "zIndex": 10,
           "expandedHeight": 300
         },
         {
@@ -103,7 +103,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 7,
+          "zIndex": 6,
           "expandedHeight": 200
         },
         {
@@ -117,7 +117,7 @@
             "height": 104,
             "width": 293
           },
-          "zIndex": 17,
+          "zIndex": 16,
           "expandedHeight": 432
         },
         {
@@ -131,7 +131,7 @@
             "height": 72,
             "width": 234
           },
-          "zIndex": 15,
+          "zIndex": 14,
           "expandedHeight": 200
         },
         {
@@ -159,7 +159,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 13,
+          "zIndex": 12,
           "expandedHeight": 104
         },
         {
@@ -187,7 +187,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 16,
+          "zIndex": 15,
           "expandedHeight": 104
         },
         {
@@ -201,7 +201,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 8,
+          "zIndex": 7,
           "expandedHeight": 300
         },
         {
@@ -215,7 +215,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 9,
+          "zIndex": 8,
           "expandedHeight": 300
         },
         {

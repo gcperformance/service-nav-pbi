@@ -209,9 +209,9 @@ table maf_all
 				    #"Removed Bottom Rows" = Table.RemoveLastN(Source,2),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"service_with_std_count", type number}, {"service_count_maf1", type number}, {"maf1_score", type number}, {"service_standard_met", type number}, {"service_standard_count", type number}, {"maf2_score", type number}, {"online_e2e_count", type number}, {"service_count_maf5", type number}, {"maf5_score", type number}, {"activated_point_count", type number}, {"point_count", type number}, {"maf6_score", type number}, {"improved_services_count", type number}, {"service_count_maf8", type number}, {"maf8_score", type number}}),
-				    #"Added Custom" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
-				    #"Appended Query" = Table.Combine({#"Added Custom", #"maf_all_2026-01-19"}),
-				    #"Added table key (fy_org)" = Table.AddColumn(#"Appended Query", "fy_org_id", each [fiscal_yr]&"_"&[org_id])
+				    #"Added snapshot col" = Table.AddColumn(#"Changed Type", "snapshot", each "live-direct"),
+				    #"Appended snapshots" = Table.Combine({#"Added snapshot col", #"maf_all_2026-01-19"}),
+				    #"Added table key (fy_org)" = Table.AddColumn(#"Appended snapshots", "fy_org_id", each [fiscal_yr]&"_"&[org_id])
 				in
 				    #"Added table key (fy_org)"
 
