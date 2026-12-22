@@ -260,3 +260,63 @@ This page contains the information in the latest data dictionary, as published o
 - `Field`: The name of the field
 - `Field ID`: The short name of the field, lowercase, no spaces
 - `Description`: A description of the nature of the field
+
+## Table connections
+
+The **Service Identification Information & Metrics (`si`)** table serves as a central connection through which organization, fiscal year, and service filters can be applied.
+
+### Core service relationships
+
+- **Service Identification Information & Metrics (`si`) ↔ Service Standards and Performance Results (`ss`)** (1:many)  
+  Connected by `fy_org_id_service_id`. A service can have multiple service standards. 
+
+- **Service Identification Information & Metrics (`si`) ↔ Service application volumes (`si_volume`)**  (1:many)
+  Connected by `fy_org_id_service_id`. A service can have multiple application-volume records due to multiple channels. 
+
+- **Service Identification Information & Metrics (`si`) ↔ MAF data (`maf_all`)** (many:1, modeled as many:many)
+  Connected by `fy_org_id`. A department and fiscal year have only one MAF record. The model enforces a many-to-many relationship to resolve ambiguous connections with snapshot options table. May not be relevant outside of Power BI.
+
+- **Service Identification Information & Metrics (`si`) ↔ Service FTE and spending (`service_fte_spending`)** (many:many)
+  Connected by `org_service_id`. A service can have multiple FTE or spending records due to multiple programs. The service table could have a single fiscal year-organization-service record tied to the service_fte_spending table except that there are many different kinds of "years" in the service_fte_spending table. Keeping it at the org_service_id level allows for more flexibility.
+
+- **Service Identification Information & Metrics (`si`) ↔ Changes since snapshot (`updates since *snapshot date*`)**  (1:many)
+  Connected by `si.fy_org_id_service_id` and the updates table's `key`. A service can have multiple change records. 
+
+- **Service Identification Information & Metrics (`si`) ↔ Service ID list (`sid_list`)**  (many:many)
+  Connected by `service_id`. This relationship links service records to the reference list of latest service names. It is possible that a service has been transferred from one department to another, thus allowing a service id to be listed under multiple organizations. These should never overlap in a single fiscal year. 
+
+### Reference and lookup tables
+
+- **Service Identification Information & Metrics (`si`) → Departments (`dept`)** (many:1)
+  Connected by `org_id`, allowing department filtering of service table.
+
+- **Service Identification Information & Metrics (`si`) → Fiscal years (`fiscal_yr`)**  (many:1)
+  Connected by `fiscal_yr`, allowing fiscal year filtering of service table.
+
+- **Service FTE and spending (`service_fte_spending`) → Program list (`program_list`)**  (many:1)
+  Connected by `org_program_id`, linking a service's organization records to their program information, incuding expenditures and fte counts. There are many records in the FTE and spending table due to multiple fiscal years.
+
+- **Snapshot-bearing tables → Snapshot options (`snapshot_options`)**  
+  The following tables connect their `snapshot` field to `snapshot_options.options`:
+  - `service_fte_spending`
+  - `maf_all`
+  - `ss`
+  - `si_volume`
+  - `si`
+  - `updates since 2026-01-19`
+
+  This relationship makes the snapshot selection available across the model.
+
+### Data-quality relationships
+
+- **Service inventory QA report (`si_qa_report`) → Service Identification Information & Metrics (`si`)**  
+  Connected by `fy_org_id_service_id`. A service can have multiple QA report records.
+
+- **Service standards QA report (`ss_qa_report`) → Service Standards and Performance Results (`ss`)**  
+  Connected by `fy_org_id_service_id_std_id`. A service standard can have multiple QA report records.
+
+- **Service inventory QA report (`si_qa_report`) → QA issue descriptions (`qa_issues_descriptions`)**  
+  Connected by `issue` and `qa_field_name`, linking each reported issue to its description.
+
+- **Service standards QA report (`ss_qa_report`) → QA issue descriptions (`qa_issues_descriptions`)**  
+  Connected by `issue` and `qa_field_name`, linking each reported issue to its description.
