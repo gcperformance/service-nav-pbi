@@ -84,7 +84,7 @@ This chart provides a broad summary of the service inventory. Arrows / carets (^
 - `Standards met (%)`: Proportion of standards that met their overall target.
 
 #### Chart: Departments by application volume
-This chart orders departments and agencies by their total reported application volume, **for all reported fiscal years**. To see the results for a specific fiscal year, select it using the filter pane or by selecting a fiscal year in a different visual.
+This chart orders departments and agencies by their total reported application volume, **for all reported fiscal years**. To see the results for a specific fiscal year, select it using the filter pane or by selecting a fiscal year in a different visual. Organizations that do not report application volumes will not appear.
 - Organization name: Applied or legal title of the department or agency. Applied title is preferred.
 - Total applications: Length of bar represents the total number of applications.
 - `Total organizations`: Total number of organizations that have reported. 
@@ -96,7 +96,7 @@ This chart displays the total application volume reported by fiscal year. Each v
 - Fiscal years: Horizontal axis of the chart.
 
 #### Table: Top services by application volume
-This table displays the services ordered (descending) by total applications for **all reported fiscal years**. To see the results for a specific fiscal year, select it using the filter pane or by selecting a fiscal year in a different visual.
+This table displays the services ordered (descending) by total applications for **all reported fiscal years**. To see the results for a specific fiscal year, select it using the filter pane or by selecting a fiscal year in a different visual. Services without application volumes will not appear.
 - `ID`: The service ID number.
 - `Service Name`: The service name as reported in the latest available fiscal year.
 - `Total Applications`: The volume of applications reported for this service.
